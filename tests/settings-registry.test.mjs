@@ -96,3 +96,15 @@ test('character stays circular and does not shrink when chat messages appear', a
   assert.doesNotMatch(css, /\.chat-content \.face-stage\s*\{[^}]*scale\(/s);
   assert.match(source, /'--face-responsive-size':\s*theme\.size\.faceResponsive/);
 });
+
+
+test('character features use one scalable vector coordinate system', async () => {
+  const css = await readFile(join(projectRoot, 'src/renderer/styles.css'), 'utf8');
+  const source = await readFile(join(projectRoot, 'src/renderer/main.tsx'), 'utf8');
+  assert.match(source, /<svg className="face-art" viewBox="0 0 200 200"[^>]*preserveAspectRatio="xMidYMid meet"/);
+  assert.match(source, /<ellipse cx="68" cy="96" rx="7\.2" ry="3"/);
+  assert.match(source, /<ellipse cx="132" cy="96" rx="7\.2" ry="3"/);
+  assert.match(source, /<path d="M88 132 Q100 137 112 132"/);
+  assert.match(css, /\.face-art\s*\{[^}]*width:\s*100%[^}]*height:\s*100%/s);
+  assert.doesNotMatch(css, /\.face-eyes|\.face-mouth/);
+});

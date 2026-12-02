@@ -1,7 +1,7 @@
 # STATUS
 
 ## Current phase
-Phase 1: App shell and calm look. State: in progress; initial Windows checkpoint passed, character-resize refinement is ready for user retest.
+Phase 1: App shell and calm look. State: in progress; initial Windows checkpoint passed, fixed-coordinate character refinement is ready for user retest.
 
 ## Done
 - Read the complete build specification (all 603 lines).
@@ -87,3 +87,14 @@ No AI reply, model connection, live microphone capture or animated character is 
 - Chat content now retains its natural height and can scroll within the conversation area instead of compressing its children.
 - Added a regression test asserting a 1:1 face aspect ratio, no chat-state scale transform, and use of the responsive theme token.
 - Validation in this workspace: 6/6 tests pass; `node --check scripts/dev.mjs` passes. Windows Electron visual retest is still required.
+
+
+## Phase 1 character consistency refinement (2026-12-02)
+
+- User reported that the eyes, mouth and other facial details appeared to change proportions at different window sizes, even after the face stayed circular.
+- Root cause: the orb was responsive, but eyes and mouth were CSS elements with fixed pixel dimensions. Their proportions therefore changed relative to the orb as it resized.
+- Replaced the independently-sized CSS facial elements with one SVG character drawing using a fixed `viewBox="0 0 200 200"` and `preserveAspectRatio="xMidYMid meet"`. The head, shading, dot pattern, brows, eyes, nose and mouth now share one coordinate system and scale together.
+- The SVG scales as one square object; its internal geometry does not change at different window sizes.
+- Added a regression test for the fixed SVG coordinate system and feature geometry.
+- Validation in this workspace: 7/7 tests pass. `npm run build` could not run here because this Linux workspace has no installed `electron` or `@types/node` packages; the user has a working dependency installation on Windows and should run the build there.
+- Next: user visually checks the face at small, medium and maximized window sizes, with and without chat messages. Phase 2 remains blocked until the user approves the face proportions.
