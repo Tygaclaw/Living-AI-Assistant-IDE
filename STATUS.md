@@ -36,3 +36,43 @@ After installing dependencies: `npm run dev`
 
 ## Next steps
 1. Install dependencies on the Windows PC, run the app and tests, and confirm the Phase 0 checkpoint.
+
+## Windows validation update (2026-12-01)
+
+- User installed dependencies successfully on Windows with Node 24.19.0 and npm 11.17.0.
+- All five Node test-runner tests passed on Windows.
+- First Windows `npm run dev` reached Vite, then the TypeScript main-process build failed with TS5097 because `settings-store.ts` intentionally imports `registry.ts` with a `.ts` extension for direct Node test execution.
+- Fixed `tsconfig.main.json` by enabling `allowImportingTsExtensions` and `rewriteRelativeImportExtensions`. TypeScript 5.9 rewrites relative `.ts` imports to `.js` in emitted output, preserving Node test imports and making compiled Electron main-process imports valid.
+- Re-ran the five tests in the development workspace after the config change: 5/5 passed. A full Electron build still needs confirmation on the user's Windows installation.
+
+## Phase 0 checkpoint (2026-12-01)
+
+- **Passed on the user's Windows 11 PC:** dependencies installed, all five automated tests passed, `npm run dev` launched the Electron window, and the TypeScript + Vite production build completed successfully.
+- The user explicitly confirmed: "THE APP OPENED".
+- Phase 0 is complete. The earlier Linux-workspace dependency limitation is superseded by the successful Windows validation above.
+
+## Phase 1: App shell and calm look
+
+### Implemented
+- Added a custom frameless title bar with minimize, maximize/restore and close controls.
+- Added a restrained dark blue-gray shell with a soft teal outline and centralized renderer theme tokens in `src/renderer/theme.ts`.
+- Added the minimal first-run layout: character placeholder, welcoming copy, and bottom composer. The task sidebar stays hidden until opened.
+- Added a task sidebar toggle and New task affordance with an empty-state message.
+- Added typed-message bubbles. Sending a message appends it locally; there is deliberately no AI/model response yet.
+- Added the model status label and microphone affordance (voice capture is not connected in this phase).
+- Added responsive layouts for compact, narrow and short windows, plus reduced-motion CSS handling.
+- Added safe preload IPC for window controls and persisted normal window bounds in the Electron user-data folder.
+
+### Validation in this workspace
+- The five existing Phase 0 tests pass.
+- A production build cannot be run in this Linux workspace because Electron and Node type packages are not installed here; the user has already installed dependencies on Windows, so Phase 1's full build and visual checkpoint must be run there.
+
+### Phase 1 checkpoint — waiting for user test
+1. Run `npm run dev` and confirm the redesigned window opens without a build error.
+2. Confirm the initial view shows the face area, welcome/chat area and bottom composer, with the task sidebar hidden.
+3. Type a message and press Enter; confirm it appears as a user bubble and the input clears. Confirm Shift+Enter inserts a new line.
+4. Open and close the task sidebar using the top-left menu icon.
+5. Resize the window to a small size, a medium size and maximized; confirm the layout remains usable.
+6. Close and reopen the app; confirm the last normal window size is restored.
+
+No AI reply, model connection, live microphone capture or animated character is expected yet; those belong to later phases.
