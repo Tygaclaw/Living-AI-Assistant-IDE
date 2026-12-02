@@ -20,6 +20,7 @@ export const theme = {
     sidebar: 248,
     contentMax: 900,
     face: 164,
+    faceResponsive: 'clamp(104px, min(18vw, 20vh), 164px)',
     chatMax: 720,
     composerMax: 820,
     radiusSmall: 10,

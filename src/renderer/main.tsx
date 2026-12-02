@@ -76,6 +76,7 @@ function App() {
       '--sidebar-width': `${theme.size.sidebar}px`,
       '--content-max': `${theme.size.contentMax}px`,
       '--face-size': `${theme.size.face}px`,
+      '--face-responsive-size': theme.size.faceResponsive,
       '--chat-max': `${theme.size.chatMax}px`,
       '--composer-max': `${theme.size.composerMax}px`,
       '--radius-sm': `${theme.size.radiusSmall}px`,

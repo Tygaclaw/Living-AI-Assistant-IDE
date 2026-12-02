@@ -86,3 +86,13 @@ test('invalid values are rejected and defaults are present', () => {
   const definition = SETTINGS_REGISTRY.find((setting) => setting.id === 'harness.loopBreaker.nudgeAt');
   assert.equal(validateSettingValue(definition, 1000), false);
 });
+
+
+test('character stays circular and does not shrink when chat messages appear', async () => {
+  const css = await readFile(join(projectRoot, 'src/renderer/styles.css'), 'utf8');
+  const source = await readFile(join(projectRoot, 'src/renderer/main.tsx'), 'utf8');
+  assert.match(css, /\.face-orb\s*\{[^}]*aspect-ratio:\s*1\s*\/\s*1/s);
+  assert.match(css, /\.chat-content \.face-stage\s*\{[^}]*transform:\s*none/s);
+  assert.doesNotMatch(css, /\.chat-content \.face-stage\s*\{[^}]*scale\(/s);
+  assert.match(source, /'--face-responsive-size':\s*theme\.size\.faceResponsive/);
+});

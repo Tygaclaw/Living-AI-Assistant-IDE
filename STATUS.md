@@ -1,7 +1,7 @@
 # STATUS
 
 ## Current phase
-Phase 0: Project setup. State: in progress; waiting for dependency installation and the Windows launch test.
+Phase 1: App shell and calm look. State: in progress; initial Windows checkpoint passed, character-resize refinement is ready for user retest.
 
 ## Done
 - Read the complete build specification (all 603 lines).
@@ -35,7 +35,7 @@ After installing dependencies: `npm run dev`
 - Registry entries: 80; settings are grouped by feature and support App, Project, Model or Task scope where specified.
 
 ## Next steps
-1. Install dependencies on the Windows PC, run the app and tests, and confirm the Phase 0 checkpoint.
+1. User retests the Phase 1 shell after the character sizing fix at several window sizes and with multiple chat messages.
 
 ## Windows validation update (2026-12-01)
 
@@ -76,3 +76,14 @@ After installing dependencies: `npm run dev`
 6. Close and reopen the app; confirm the last normal window size is restored.
 
 No AI reply, model connection, live microphone capture or animated character is expected yet; those belong to later phases.
+
+
+## Phase 1 visual refinement (2026-12-02)
+
+- User confirmed the app opens and the Phase 1 interactions appear to work, then reported that the character looked compressed/squashed after sending a message and at some window sizes.
+- Inspected the supplied screenshot: the face is shown in the chat state above a user message; the current stylesheet was scaling the chat-state face and also applying a separate short-window transform, creating inconsistent sizing across window geometries.
+- Removed the chat-state scale transform. The face now keeps a square aspect ratio and does not flex-shrink when messages are added.
+- Added a responsive face-size token in the central theme, based on viewport width/height, so the face scales uniformly rather than being distorted.
+- Chat content now retains its natural height and can scroll within the conversation area instead of compressing its children.
+- Added a regression test asserting a 1:1 face aspect ratio, no chat-state scale transform, and use of the responsive theme token.
+- Validation in this workspace: 6/6 tests pass; `node --check scripts/dev.mjs` passes. Windows Electron visual retest is still required.
