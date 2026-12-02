@@ -3,7 +3,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 import net from 'node:net';
 
 const npmCommand = process.platform === 'win32' ? 'npm.cmd' : 'npm';
-const vite = spawn(npmCommand, ['exec', 'vite', '--', '--host', '127.0.0.1', '--port', '5173', '--strictPort'], { stdio: 'inherit', shell: process.platform === 'win32' });
+const vite = spawn(npmCommand, ['exec', '--', 'vite', '--host', '127.0.0.1', '--port', '5173', '--strictPort'], { stdio: 'inherit', shell: process.platform === 'win32' });
 let electron;
 
 function portReady(port) {
@@ -27,7 +27,7 @@ try {
   const buildCode = await new Promise((resolve) => build.once('exit', resolve));
   if (buildCode !== 0) throw new Error('The app build failed.');
 
-  electron = spawn(npmCommand, ['exec', 'electron', '.'], {
+  electron = spawn(npmCommand, ['exec', '--', 'electron', '.'], {
     stdio: 'inherit',
     shell: process.platform === 'win32',
     env: { ...process.env, VITE_DEV_SERVER_URL: 'http://127.0.0.1:5173' },
