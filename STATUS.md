@@ -1,7 +1,7 @@
 # STATUS
 
 ## Current phase
-Phase 1: App shell and calm look. State: in progress; initial Windows checkpoint passed, fixed-coordinate character refinement is ready for user retest.
+Phase 2: The living face. State: in progress; implementation is ready for the Windows visual and audio checkpoint.
 
 ## Done
 - Read the complete build specification (all 603 lines).
@@ -35,7 +35,7 @@ After installing dependencies: `npm run dev`
 - Registry entries: 80; settings are grouped by feature and support App, Project, Model or Task scope where specified.
 
 ## Next steps
-1. User retests the Phase 1 shell after the character sizing fix at several window sizes and with multiple chat messages.
+1. User tests Phase 2 face states, animation smoothness and mouth movement from the test tone on Windows.
 
 ## Windows validation update (2026-12-01)
 
@@ -98,3 +98,34 @@ No AI reply, model connection, live microphone capture or animated character is 
 - Added a regression test for the fixed SVG coordinate system and feature geometry.
 - Validation in this workspace: 7/7 tests pass. `npm run build` could not run here because this Linux workspace has no installed `electron` or `@types/node` packages; the user has a working dependency installation on Windows and should run the build there.
 - Next: user visually checks the face at small, medium and maximized window sizes, with and without chat messages. Phase 2 remains blocked until the user approves the face proportions.
+
+
+## Phase 1 checkpoint (2026-12-02)
+
+- User visually reviewed the face at maximized, medium and compact window sizes, with and without chat messages. The face kept its proportions and the user accepted the placeholder character for now.
+- Phase 1 is accepted. The placeholder is replaced in Phase 2 by a code-drawn grayscale face that is dithered into dots.
+
+## Phase 2: The living face (2026-12-02)
+
+### Implemented
+- Replaced the static SVG placeholder with a code-drawn grayscale character rendered to a canvas and converted into an off-white dot portrait using a 4×4 Bayer ordered-dither pattern. The character remains an original replaceable design; `assets/face/mouth-mask.svg` is kept separate for future artwork/mouth-mask work.
+- Added gentle breathing, random blinks using the configured 3–6 second interval, small state-driven glances, and a subtle shimmer. Animation is capped by the registered face animation FPS setting (default 60).
+- Added all eight face states and their status labels: Ready, Listening, Thinking, Working, Speaking, Needs you, Done and Hit a problem.
+- Added a hidden face debug panel. Press Alt+Shift+D to show or hide it; it contains one button per state.
+- Added a generated test tone with Web Audio analysis. The mouth maps measured loudness to four smoothly changing mouth poses and returns to closed when the tone stops.
+- Added face settings to the central registry for animation speed, dot size, blink timing, glance amount, shimmer, test tone pitch/volume and mouth threshold.
+- Kept the canvas at a fixed square resolution so facial geometry remains consistent as the window changes size.
+
+### Validation in this workspace
+- `npm test`: 7/7 tests pass, including registry coverage, configurable limits, all eight states, ordered dithering, hidden debug shortcut and mouth analyser presence.
+- `npm run build` could not complete in this Linux workspace because its local dependency folder is absent (`TS2688` for Electron and Node type definitions). The user must run the production build on Windows, where dependencies were installed successfully in Phase 0.
+
+### Phase 2 checkpoint — waiting for user test
+1. Run `npm install`, `npm test` and `npm run dev` on Windows.
+2. Press Alt+Shift+D. Confirm the hidden Face preview panel appears.
+3. Click each of the eight state buttons. Confirm the face changes subtly and the status label matches the selected state.
+4. Click Play mouth-sync test. Confirm the face mouth opens and closes with the tone. Click Stop test sound; confirm the mouth closes promptly and the face returns to Ready.
+5. Leave the face idle for at least 15 seconds. Confirm it gently breathes, blinks occasionally and makes tiny glances.
+6. Resize the window while the face is animating. Confirm the dot pattern and facial proportions remain stable and the animation does not visibly stutter.
+
+The real microphone, real voice audio and AI-driven state changes are not connected yet; those belong to later phases.

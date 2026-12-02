@@ -1,0 +1,15 @@
+.face-orb-live { background: radial-gradient(circle at 48% 38%, rgba(133,161,153,.12), rgba(25,38,45,.08) 70%); }
+.face-canvas { display: block; width: 100%; height: 100%; }
+.face-orb-live.state-listening { box-shadow: 0 0 46px rgba(121,199,194,.22); }
+.face-orb-live.state-needs-you { box-shadow: 0 0 42px rgba(220,174,104,.2); }
+.face-orb-live.state-happy { box-shadow: 0 0 42px rgba(121,199,194,.2); }
+.face-halo.state-listening { background: radial-gradient(circle, rgba(96,190,180,.22), rgba(96,167,166,0) 70%); }
+.face-halo.state-needs-you { background: radial-gradient(circle, rgba(213,166,98,.19), rgba(213,166,98,0) 70%); }
+.face-debug { position: absolute; z-index: 5; top: calc(100% + 12px); left: 50%; transform: translateX(-50%); width: min(340px, 82vw); padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: #202c36; box-shadow: 0 12px 34px rgba(0,0,0,.3); }
+.face-debug-title { color: var(--muted); font-size: 11px; margin-bottom: 9px; text-align: center; }
+.face-debug-states { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.face-debug button { border: 1px solid rgba(121,199,194,.14); border-radius: 7px; padding: 7px 8px; background: rgba(255,255,255,.035); color: var(--muted); font-size: 11px; cursor: pointer; }
+.face-debug button.active { color: var(--text); border-color: rgba(121,199,194,.5); background: rgba(121,199,194,.12); }
+.face-debug .face-tone-button { width: 100%; margin-top: 8px; color: var(--text); }
+.face-debug-hint { position: absolute; width: 1px; height: 1px; overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .face-orb-live, .face-halo { transition: none !important; } }

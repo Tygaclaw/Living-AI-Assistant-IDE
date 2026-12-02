@@ -98,13 +98,14 @@ test('character stays circular and does not shrink when chat messages appear', a
 });
 
 
-test('character features use one scalable vector coordinate system', async () => {
-  const css = await readFile(join(projectRoot, 'src/renderer/styles.css'), 'utf8');
-  const source = await readFile(join(projectRoot, 'src/renderer/main.tsx'), 'utf8');
-  assert.match(source, /<svg className="face-art" viewBox="0 0 200 200"[^>]*preserveAspectRatio="xMidYMid meet"/);
-  assert.match(source, /<ellipse cx="68" cy="96" rx="7\.2" ry="3"/);
-  assert.match(source, /<ellipse cx="132" cy="96" rx="7\.2" ry="3"/);
-  assert.match(source, /<path d="M88 132 Q100 137 112 132"/);
-  assert.match(css, /\.face-art\s*\{[^}]*width:\s*100%[^}]*height:\s*100%/s);
-  assert.doesNotMatch(css, /\.face-eyes|\.face-mouth/);
+test('living face includes all eight states, ordered dithering and test-tone mouth analysis', async () => {
+  const source = await readFile(join(projectRoot, 'src/renderer/face/FaceCharacter.tsx'), 'utf8');
+  const styles = await readFile(join(projectRoot, 'src/renderer/face/face.css'), 'utf8');
+  assert.match(source, /'idle', 'listening', 'thinking', 'working', 'talking', 'needs-you', 'happy', 'confused'/);
+  assert.match(source, /MATRIX = \[/);
+  assert.match(source, /getByteTimeDomainData/);
+  assert.match(source, /event\.altKey && event\.shiftKey && event\.code === 'KeyD'/);
+  assert.match(source, /requestAnimationFrame/);
+  assert.match(styles, /state-listening/);
+  assert.match(styles, /state-needs-you/);
 });

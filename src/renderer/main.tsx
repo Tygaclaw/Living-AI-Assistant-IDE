@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { theme } from './theme';
 import './styles.css';
+import { FaceCharacter } from './face/FaceCharacter';
 
 type Message = { id: number; role: 'user' | 'assistant'; text: string };
 
@@ -15,41 +16,6 @@ declare global {
       onMaximizedChanged: (callback: (maximized: boolean) => void) => () => void;
     };
   }
-}
-
-function FacePlaceholder() {
-  return (
-    <div className="face-stage" aria-label="Character face placeholder">
-      <div className="face-halo" />
-      <div className="face-orb">
-        <svg className="face-art" viewBox="0 0 200 200" role="img" aria-label="A calm, softly illuminated character face" preserveAspectRatio="xMidYMid meet">
-          <defs>
-            <radialGradient id="face-shading" cx="50%" cy="34%" r="68%">
-              <stop offset="0%" stopColor="#b9c5c0" />
-              <stop offset="27%" stopColor="#84938d" />
-              <stop offset="62%" stopColor="#455657" />
-              <stop offset="100%" stopColor="#202c35" />
-            </radialGradient>
-            <pattern id="face-dots" width="4" height="4" patternUnits="userSpaceOnUse">
-              <circle cx="1" cy="1" r="0.72" fill="#edf2ed" opacity="0.46" />
-            </pattern>
-            <clipPath id="face-clip"><circle cx="100" cy="100" r="98" /></clipPath>
-          </defs>
-          <circle cx="100" cy="100" r="98" fill="url(#face-shading)" stroke="#8fbebb" strokeOpacity="0.3" strokeWidth="1.5" />
-          <g clipPath="url(#face-clip)">
-            <rect width="200" height="200" fill="url(#face-dots)" opacity="0.34" />
-            <path d="M57 88 Q68 83 79 88" fill="none" stroke="#263638" strokeWidth="2.2" strokeLinecap="round" opacity="0.58" />
-            <path d="M121 88 Q132 83 143 88" fill="none" stroke="#263638" strokeWidth="2.2" strokeLinecap="round" opacity="0.58" />
-            <ellipse cx="68" cy="96" rx="7.2" ry="3" fill="#18272b" opacity="0.9" />
-            <ellipse cx="132" cy="96" rx="7.2" ry="3" fill="#18272b" opacity="0.9" />
-            <path d="M98 104 Q100 111 102 104" fill="none" stroke="#435653" strokeWidth="1.5" strokeLinecap="round" opacity="0.62" />
-            <path d="M88 132 Q100 137 112 132" fill="none" stroke="#1c3032" strokeWidth="1.7" strokeLinecap="round" opacity="0.9" />
-          </g>
-        </svg>
-      </div>
-      <div className="face-caption">Here with you</div>
-    </div>
-  );
 }
 
 function App() {
@@ -136,7 +102,7 @@ function App() {
           <div className="conversation-area">
             {messages.length === 0 ? (
               <div className="welcome-state">
-                <FacePlaceholder />
+                <FaceCharacter />
                 <div className="welcome-copy">
                   <h1>What shall we make?</h1>
                   <p>Start with a thought, a question, or a small idea.</p>
@@ -144,7 +110,7 @@ function App() {
               </div>
             ) : (
               <div className="chat-content">
-                <FacePlaceholder />
+                <FaceCharacter />
                 <div className="message-list" aria-live="polite">
                   {messages.map((message) => (
                     <div className={`message-row ${message.role}`} key={message.id}>
