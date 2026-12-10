@@ -45,11 +45,7 @@ button { color: inherit; }
 .menu-button { margin-left: auto; font-size: 22px; letter-spacing: 2px; padding-bottom: 8px; }
 .conversation-area { flex: 1; min-height: 0; overflow: auto; display: flex; justify-content: center; padding: 4px 28px 12px; }
 .welcome-state { width: min(100%, var(--content-max)); min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-bottom: 10px; }
-.face-stage { width: var(--face-responsive-size, var(--face-size)); height: calc(var(--face-responsive-size, var(--face-size)) + 38px); position: relative; display: flex; align-items: center; justify-content: flex-start; flex-direction: column; flex: 0 0 auto; }
-.face-halo { position: absolute; width: calc(var(--face-responsive-size, var(--face-size)) + 36px); height: calc(var(--face-responsive-size, var(--face-size)) + 36px); top: -16px; border-radius: 50%; background: radial-gradient(circle, rgba(96,167,166,.15), rgba(96,167,166,0) 68%); }
-.face-orb { width: 100%; aspect-ratio: 1 / 1; flex: 0 0 auto; position: relative; overflow: hidden; border-radius: 50%; box-shadow: 0 0 42px rgba(89,163,160,.12); }
-.face-art { display: block; width: 100%; height: 100%; aspect-ratio: 1 / 1; }
-.face-caption { margin-top: 13px; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: #80999b; }
+.face-stage { width: var(--face-responsive-size, var(--face-size)); position: relative; display: flex; align-items: center; justify-content: flex-start; flex-direction: column; flex: 0 0 auto; }
 .welcome-copy { text-align: center; margin-top: 12px; }
 .welcome-copy h1 { font-family: var(--font-reading); font-size: clamp(23px, 2.3vw, 29px); font-weight: 400; letter-spacing: -.025em; margin: 0 0 9px; color: #e2e9e7; }
 .welcome-copy p { margin: 0; font-family: var(--font-reading); font-size: 14px; color: var(--muted); }

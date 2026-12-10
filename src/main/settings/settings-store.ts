@@ -8,24 +8,37 @@ export interface AppSettingsFile {
   values: Record<string, SettingValue>;
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
 export class SettingsStore {
   private current: AppSettingsFile | null = null;
   private readonly filePath: string;
   private readonly appName: string;
   private readonly characterName: string;
+  private readonly warn: (message: string) => void;
 
-  constructor(filePath: string, appName = 'Studio', characterName = 'CHARACTER_NAME') {
+  constructor(
+    filePath: string,
+    appName = 'Studio',
+    characterName = 'CHARACTER_NAME',
+    warn: (message: string) => void = (message) => console.warn(message),
+  ) {
     this.filePath = filePath;
     this.appName = appName;
     this.characterName = characterName;
+    this.warn = warn;
   }
 
   async load(): Promise<AppSettingsFile> {
     try {
       const raw = await readFile(this.filePath, 'utf8');
-      const parsed = JSON.parse(raw) as Partial<AppSettingsFile>;
+      const parsed: unknown = JSON.parse(raw);
+      if (!isRecord(parsed)) throw new SyntaxError('Settings file must contain a JSON object.');
+
       const defaults = getDefaultSettings();
-      const savedValues = parsed.values && typeof parsed.values === 'object' ? parsed.values : {};
+      const savedValues = isRecord(parsed.values) ? parsed.values : {};
       const values: Record<string, SettingValue> = { ...defaults };
       for (const [id, value] of Object.entries(savedValues)) {
         const definition = SETTINGS_BY_ID.get(id);
@@ -37,7 +50,15 @@ export class SettingsStore {
         values,
       };
     } catch (error) {
-      if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+      const code = (error as NodeJS.ErrnoException).code;
+      if (code !== 'ENOENT' && !(error instanceof SyntaxError)) throw error;
+
+      if (error instanceof SyntaxError) {
+        const backupPath = `${this.filePath}.corrupt-${new Date().toISOString().replace(/[:.]/g, '-')}`;
+        await rename(this.filePath, backupPath);
+        this.warn(`Unreadable settings were preserved at ${backupPath}; default settings will be used.`);
+      }
+
       this.current = { APP_NAME: this.appName, CHARACTER_NAME: this.characterName, values: getDefaultSettings() };
       await this.persist();
     }

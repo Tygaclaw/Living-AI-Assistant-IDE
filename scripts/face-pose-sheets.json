@@ -1,0 +1,56 @@
+{
+  "sheets": [
+    {
+      "id": "controls", "sheet": 1, "size": [1214, 1295], "columns": 4, "rows": 5,
+      "x": [[0,303],[306,607],[610,911],[914,1214]], "y": [[0,257],[285,515],[542,769],[796,1022],[1048,1268]],
+      "poses": [
+        ["control-neutral","Neutral","neutral"], ["turn-left","Head yaw left","head"], ["turn-right","Head yaw right","head"], ["pitch-up","Head pitch up","head"],
+        ["pitch-down","Head pitch down","head"], ["roll-left","Head roll left","head"], ["roll-right","Head roll right","head"], ["control-closed-eyes","Both eyes closed","eyes"],
+        ["control-gaze-left","Gaze left, slightly up","eyes"], ["control-gaze-right","Gaze right, slightly up","eyes"], ["control-gaze-up","Gaze up","eyes"], ["control-gaze-down","Head dip with lowered eyes","head"],
+        ["brow-inner-up","Inner brows raised","brows"], ["brow-outer-up","Outer brows raised","brows"], ["brow-down","Brows lowered","brows"], ["control-smile","Closed smile","mouth"],
+        ["control-pucker","Lips puckered","mouth"], ["control-spread","Parted lips (labeled spread)","mouth"], ["control-press","Lips pressed together","mouth"], ["control-open","Mouth open, brows raised","mouth"]
+      ]
+    },
+    {
+      "id": "modes", "sheet": 2, "size": [1211, 1299], "columns": 4, "rows": 4,
+      "x": [[0,310],[312,614],[619,917],[920,1211]], "y": [[0,301],[323,623],[648,949],[973,1273]],
+      "poses": [
+        ["mode-ready","Ready / neutral","mode"], ["mode-done","Done / toothy smile","mode"], ["mode-thinking","Thinking / up-left gaze","mode"], ["mode-listening","Listening / mild left tilt","mode"],
+        ["mode-blink","Blink / both eyes closed","eyes"], ["mode-speaking","Speaking / parted lips","mode"], ["mode-problem","Hit a problem / concerned","mode"], ["mode-needs-you","Needs you / mild left tilt","mode"],
+        ["mode-turn-left","Head and gaze left","head"], ["mode-turn-right","Head and gaze right","head"], ["mode-pitch-up","Head and gaze up","head"], ["mode-pitch-down","Head and gaze down","head"],
+        ["mode-roll-left","Head roll left","head"], ["mode-roll-left-alt","Head roll left again (strip says right)","head"], ["mode-pucker","Puckered lips","mouth"], ["mode-wide-mouth","Mouth open wide","mouth"]
+      ]
+    },
+    {
+      "id": "extras", "sheet": 3, "size": [1254, 1254], "columns": 4, "rows": 4,
+      "x": [[0,313],[315,626],[628,940],[942,1254]], "y": [[0,311],[313,625],[627,939],[941,1254]],
+      "poses": [
+        ["extra-neutral","Neutral / front","neutral"], ["extra-turn-left","Yaw left","head"], ["extra-turn-right","Yaw right","head"], ["extra-pitch-up","Pitch up","head"],
+        ["extra-pitch-down","Pitch down","head"], ["extra-roll-left","Roll left","head"], ["extra-wink","Roll right + viewer-left wink","head"], ["extra-closed-eyes","Both eyes closed","eyes"],
+        ["extra-gaze-up","Gaze mostly up, slightly left","eyes"], ["extra-gaze-up-right","Gaze up-right","eyes"], ["extra-surprise","Surprise / open mouth and raised brows","expression"], ["extra-down-furrow","Downward gaze and furrow","expression"],
+        ["extra-worried","Concern / raised inner brows","expression"], ["extra-pucker","Puckered lips","mouth"], ["extra-scowl","Forward scowl / furrow","expression"], ["extra-smile","Closed smile","mouth"]
+      ]
+    },
+    {
+      "id": "mouth", "sheet": 4, "size": [1224, 1285], "columns": 4, "rows": 4,
+      "x": [[1,304],[308,611],[615,916],[921,1223]], "y": [[1,292],[322,612],[644,932],[966,1253]],
+      "poses": [
+        ["mouth-relaxed","Closed, relaxed","mouth"], ["mouth-open-25","Slightly open (~25%)","mouth"], ["mouth-open-50","Half open (~50%)","mouth"], ["mouth-ah","Wide open AH","mouth"],
+        ["mouth-ee","Wide toothy smile EE","mouth"], ["mouth-oh","Round OH","mouth"], ["mouth-oo","Small pucker OO","mouth"], ["mouth-fv","Upper teeth on lower lip F/V","mouth"],
+        ["mouth-th","Teeth visible; TH tongue unclear","mouth"], ["mouth-lt","Teeth visible; L/T tongue unclear","mouth"], ["mouth-mbp","Lips pressed M/B/P","mouth"], ["mouth-smile","Closed-mouth smile","mouth"],
+        ["mouth-open-smile","Open toothy smile","mouth"], ["mouth-frown","Mouth corners down","mouth"], ["mouth-aside","Lips pulled to one side","mouth"], ["mouth-rest-end","Relaxed again","mouth"]
+      ]
+    },
+    {
+      "id": "eyes", "sheet": 5, "size": [1230, 1278], "columns": 4, "rows": 4,
+      "x": [[0,307],[310,616],[619,924],[928,1230]], "y": [[0,291],[320,612],[640,931],[960,1251]],
+      "poses": [
+        ["blink-25","Eyes partly closed (25% strip)","eyes"], ["blink-50","Eyes half closed (50% strip)","eyes"], ["blink-75","Eyes nearly closed (75% strip)","eyes"], ["blink-full","Eyes fully closed","eyes"],
+        ["eye-squint","Smiling squint","eyes"], ["eye-wide","Eyes wide open","eyes"], ["gaze-up-left","Gaze up-left","eyes"], ["gaze-up-right","Gaze up-right","eyes"],
+        ["gaze-down-left","Gaze down-left","eyes"], ["gaze-down-right","Gaze down-right","eyes"], ["gaze-left","Gaze left","eyes"], ["gaze-right","Gaze right","eyes"],
+        ["gaze-up","Gaze up","eyes"], ["gaze-down","Gaze down with slight head dip","eyes"], ["mode-working","Working / focused gaze","mode"], ["eye-neutral","Relaxed / look at camera","neutral"]
+      ]
+    }
+  ],
+  "missing": ["Numbered 4×4 head-angle sheet (Sheet 6)"]
+}

@@ -2,6 +2,7 @@ import { app, BrowserWindow, ipcMain, type Rectangle } from 'electron';
 import { appendFile, copyFile, mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { SettingsStore } from './settings/settings-store';
+import { runFaceReport } from './face-report';
 
 const WINDOW_DEFAULTS = { width: 1180, height: 780, minWidth: 760, minHeight: 560 } as const;
 let mainWindow: BrowserWindow | null = null;
@@ -25,7 +26,7 @@ async function prepareSettings(): Promise<void> {
     await mkdir(app.getPath('userData'), { recursive: true });
     await copyFile(join(app.getAppPath(), 'settings.json'), userSettingsPath);
   }
-  settingsStore = new SettingsStore(userSettingsPath);
+  settingsStore = new SettingsStore(userSettingsPath, 'Studio', 'CHARACTER_NAME', (message) => { void log(message); });
   await settingsStore.load();
 }
 
@@ -103,6 +104,12 @@ async function createWindow(): Promise<void> {
 }
 
 app.whenReady().then(async () => {
+  const reportConfig = process.env.STUDIO_FACE_REPORT;
+  if (reportConfig) {
+    try { await runFaceReport(reportConfig); app.exit(0); }
+    catch (error) { console.error(`Face report failed: ${error instanceof Error ? error.stack ?? error.message : String(error)}`); app.exit(1); }
+    return;
+  }
   logFile = join(app.getPath('userData'), 'logs', 'studio.log');
   windowStateFile = join(app.getPath('userData'), 'window-state.json');
   registerWindowControls();

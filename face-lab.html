@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'">
+  <title>Studio Face Lab</title>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <p class="eyebrow">Studio · Face development</p>
+        <h1>Face Lab</h1>
+        <p class="intro">Checkpoint 1 · Still portrait · No animation</p>
+      </div>
+      <div class="controls">
+        <div class="view-switch" role="group" aria-label="Portrait view">
+          <button id="full" type="button" aria-pressed="true">Full portrait</button>
+          <button id="detail" type="button" aria-pressed="false">Eyes &amp; mouth</button>
+        </div>
+        <button id="pose-qa" type="button" disabled>Run all Face Lab tests</button>
+        <button id="rig-toggle" type="button" aria-pressed="false" disabled>Photo pose controls</button>
+        <button id="check" type="button" disabled>Run 5-second stillness test</button>
+      </div>
+    </header>
+    <p id="status" role="status">Preparing the still portrait…</p>
+    <p id="pose-qa-status" role="status" hidden></p>
+    <section class="comparison" aria-label="Reference and halftone comparison">
+      <figure>
+        <figcaption><strong>Reference photo</strong><span>Original grayscale</span></figcaption>
+        <div class="viewport reference">
+          <div class="portrait-frame"><img id="reference" alt="Original grayscale portrait with wavy shoulder-length hair and a closed-lip smile"></div>
+        </div>
+      </figure>
+      <figure>
+        <figcaption><strong>Fixed-grid dots</strong><span id="grid">Size-based halftone</span></figcaption>
+        <div class="viewport">
+          <div class="portrait-frame"><canvas id="portrait" role="img" aria-label="The same portrait made from fixed-position dots of varying size and brightness"></canvas></div>
+        </div>
+      </figure>
+    </section>
+    <section class="rig-lab" aria-label="Manual face rig" hidden>
+      <section class="rig-panel" aria-labelledby="rig-heading">
+        <div class="rig-panel-top">
+          <div>
+            <h2 id="rig-heading">Move and combine features</h2>
+            <p>Left and right are as you see them. Disabled controls need better source photos.</p>
+          </div>
+          <button id="rig-reset" type="button">Reset</button>
+        </div>
+        <div id="rig-controls"></div>
+        <details class="rig-regions pose-options">
+          <summary>Motion and dot settings</summary>
+          <div class="rig-fields">
+            <label><input id="pose-idle" type="checkbox"> Idle blinks</label>
+            <label><input id="pose-calm" type="checkbox"> Calm motion</label>
+            <label>Motion amount <input id="pose-motion" type="range" min="0" max="1" step="0.01" value="1"></label>
+            <label>Blink spacing (seconds) <input id="pose-blink-rate" type="range" min="2" max="6" step="0.1" value="4"></label>
+            <label>Dot quality <select id="pose-quality"><option value="native">Native</option><option value="light">Light</option></select></label>
+          </div>
+        </details>
+        <div class="rig-check-row">
+          <button id="rig-check" type="button">Check mesh</button>
+          <p id="rig-result" role="status"></p>
+        </div>
+      </section>
+      <figure class="rig-preview">
+        <figcaption><strong>Photo-driven preview</strong><span>Fixed dot grid · moving photo</span></figcaption>
+        <div class="viewport">
+          <div class="portrait-frame"><canvas id="rig-portrait" role="img" aria-label="Fixed-dot portrait responding to the manual photo pose sliders"></canvas></div>
+        </div>
+      </figure>
+      <section class="rig-panel pose-library" aria-labelledby="pose-library-title">
+        <h2 id="pose-library-title">Source picture library and tests</h2>
+        <div class="pose-library-tools">
+          <label for="pose-catalog">Picture</label><select id="pose-catalog"></select>
+          <button id="pose-compare" type="button">Show picture</button>
+          <label><input id="pose-show-original" type="checkbox" checked> Show original next to dots</label>
+        </div>
+        <div id="pose-catalog-view" class="comparison" hidden>
+          <figure id="pose-original-figure"><figcaption>Original crop</figcaption><img id="pose-original" alt="Selected original pose photograph"></figure>
+          <figure><figcaption>Same crop in fixed dots</figcaption><canvas id="pose-matched" role="img" aria-label="The selected original crop rendered in fixed dots"></canvas></figure>
+        </div>
+        <div id="pose-reports"></div>
+        <button id="pose-stillness" type="button">Save stillness test</button>
+        <p>PNG reports are saved locally in <code>reports/face-lab/poses</code>.</p>
+      </section>
+    </section>
+  </main>
+  <script type="module" src="/src/renderer/face/lab.ts"></script>
+</body>
+</html>

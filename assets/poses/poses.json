@@ -1,0 +1,1567 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "sheet": 1,
+      "type": "controls",
+      "dimensions": [
+        1214,
+        1295
+      ],
+      "sha256": "40eae71e228f641dbe83ee9c90e5a39c3abe4ca4b9cc73213b5433801a3f46ce"
+    },
+    {
+      "sheet": 2,
+      "type": "modes",
+      "dimensions": [
+        1211,
+        1299
+      ],
+      "sha256": "57ae6c8d51134453233b4d333e7c60ffcbdcd7ea36c6ca9c3e3779ad8901447a"
+    },
+    {
+      "sheet": 3,
+      "type": "extras",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "862b0e4b6b40951f49689a82d29cc050d6606efe3a4b2bc555e4f5c78cbbe903"
+    },
+    {
+      "sheet": 4,
+      "type": "mouth",
+      "dimensions": [
+        1224,
+        1285
+      ],
+      "sha256": "95e3d9c461b9a9062b244a370cf3f34c3539558ee7c4420a076da1d030405054"
+    },
+    {
+      "sheet": 5,
+      "type": "eyes",
+      "dimensions": [
+        1230,
+        1278
+      ],
+      "sha256": "adcbff9d039b3508655e5305469aedda50a66b2005d39bae69a88f0db65a8fda"
+    }
+  ],
+  "poses": [
+    {
+      "id": "control-neutral",
+      "label": "Neutral",
+      "region": "neutral",
+      "sheet": 1,
+      "cell": 1,
+      "file": "control-neutral.png",
+      "crop": [
+        0,
+        0,
+        303,
+        257
+      ],
+      "size": [
+        303,
+        257
+      ]
+    },
+    {
+      "id": "turn-left",
+      "label": "Head yaw left",
+      "region": "head",
+      "sheet": 1,
+      "cell": 2,
+      "file": "turn-left.png",
+      "crop": [
+        306,
+        0,
+        607,
+        257
+      ],
+      "size": [
+        301,
+        257
+      ]
+    },
+    {
+      "id": "turn-right",
+      "label": "Head yaw right",
+      "region": "head",
+      "sheet": 1,
+      "cell": 3,
+      "file": "turn-right.png",
+      "crop": [
+        610,
+        0,
+        911,
+        257
+      ],
+      "size": [
+        301,
+        257
+      ]
+    },
+    {
+      "id": "pitch-up",
+      "label": "Head pitch up",
+      "region": "head",
+      "sheet": 1,
+      "cell": 4,
+      "file": "pitch-up.png",
+      "crop": [
+        914,
+        0,
+        1214,
+        257
+      ],
+      "size": [
+        300,
+        257
+      ]
+    },
+    {
+      "id": "pitch-down",
+      "label": "Head pitch down",
+      "region": "head",
+      "sheet": 1,
+      "cell": 5,
+      "file": "pitch-down.png",
+      "crop": [
+        0,
+        285,
+        303,
+        515
+      ],
+      "size": [
+        303,
+        230
+      ]
+    },
+    {
+      "id": "roll-left",
+      "label": "Head roll left",
+      "region": "head",
+      "sheet": 1,
+      "cell": 6,
+      "file": "roll-left.png",
+      "crop": [
+        306,
+        285,
+        607,
+        515
+      ],
+      "size": [
+        301,
+        230
+      ]
+    },
+    {
+      "id": "roll-right",
+      "label": "Head roll right",
+      "region": "head",
+      "sheet": 1,
+      "cell": 7,
+      "file": "roll-right.png",
+      "crop": [
+        610,
+        285,
+        911,
+        515
+      ],
+      "size": [
+        301,
+        230
+      ]
+    },
+    {
+      "id": "control-closed-eyes",
+      "label": "Both eyes closed",
+      "region": "eyes",
+      "sheet": 1,
+      "cell": 8,
+      "file": "control-closed-eyes.png",
+      "crop": [
+        914,
+        285,
+        1214,
+        515
+      ],
+      "size": [
+        300,
+        230
+      ]
+    },
+    {
+      "id": "control-gaze-left",
+      "label": "Gaze left, slightly up",
+      "region": "eyes",
+      "sheet": 1,
+      "cell": 9,
+      "file": "control-gaze-left.png",
+      "crop": [
+        0,
+        542,
+        303,
+        769
+      ],
+      "size": [
+        303,
+        227
+      ]
+    },
+    {
+      "id": "control-gaze-right",
+      "label": "Gaze right, slightly up",
+      "region": "eyes",
+      "sheet": 1,
+      "cell": 10,
+      "file": "control-gaze-right.png",
+      "crop": [
+        306,
+        542,
+        607,
+        769
+      ],
+      "size": [
+        301,
+        227
+      ]
+    },
+    {
+      "id": "control-gaze-up",
+      "label": "Gaze up",
+      "region": "eyes",
+      "sheet": 1,
+      "cell": 11,
+      "file": "control-gaze-up.png",
+      "crop": [
+        610,
+        542,
+        911,
+        769
+      ],
+      "size": [
+        301,
+        227
+      ]
+    },
+    {
+      "id": "control-gaze-down",
+      "label": "Head dip with lowered eyes",
+      "region": "head",
+      "sheet": 1,
+      "cell": 12,
+      "file": "control-gaze-down.png",
+      "crop": [
+        914,
+        542,
+        1214,
+        769
+      ],
+      "size": [
+        300,
+        227
+      ]
+    },
+    {
+      "id": "brow-inner-up",
+      "label": "Inner brows raised",
+      "region": "brows",
+      "sheet": 1,
+      "cell": 13,
+      "file": "brow-inner-up.png",
+      "crop": [
+        0,
+        796,
+        303,
+        1022
+      ],
+      "size": [
+        303,
+        226
+      ]
+    },
+    {
+      "id": "brow-outer-up",
+      "label": "Outer brows raised",
+      "region": "brows",
+      "sheet": 1,
+      "cell": 14,
+      "file": "brow-outer-up.png",
+      "crop": [
+        306,
+        796,
+        607,
+        1022
+      ],
+      "size": [
+        301,
+        226
+      ]
+    },
+    {
+      "id": "brow-down",
+      "label": "Brows lowered",
+      "region": "brows",
+      "sheet": 1,
+      "cell": 15,
+      "file": "brow-down.png",
+      "crop": [
+        610,
+        796,
+        911,
+        1022
+      ],
+      "size": [
+        301,
+        226
+      ]
+    },
+    {
+      "id": "control-smile",
+      "label": "Closed smile",
+      "region": "mouth",
+      "sheet": 1,
+      "cell": 16,
+      "file": "control-smile.png",
+      "crop": [
+        914,
+        796,
+        1214,
+        1022
+      ],
+      "size": [
+        300,
+        226
+      ]
+    },
+    {
+      "id": "control-pucker",
+      "label": "Lips puckered",
+      "region": "mouth",
+      "sheet": 1,
+      "cell": 17,
+      "file": "control-pucker.png",
+      "crop": [
+        0,
+        1048,
+        303,
+        1268
+      ],
+      "size": [
+        303,
+        220
+      ]
+    },
+    {
+      "id": "control-spread",
+      "label": "Parted lips (labeled spread)",
+      "region": "mouth",
+      "sheet": 1,
+      "cell": 18,
+      "file": "control-spread.png",
+      "crop": [
+        306,
+        1048,
+        607,
+        1268
+      ],
+      "size": [
+        301,
+        220
+      ]
+    },
+    {
+      "id": "control-press",
+      "label": "Lips pressed together",
+      "region": "mouth",
+      "sheet": 1,
+      "cell": 19,
+      "file": "control-press.png",
+      "crop": [
+        610,
+        1048,
+        911,
+        1268
+      ],
+      "size": [
+        301,
+        220
+      ]
+    },
+    {
+      "id": "control-open",
+      "label": "Mouth open, brows raised",
+      "region": "mouth",
+      "sheet": 1,
+      "cell": 20,
+      "file": "control-open.png",
+      "crop": [
+        914,
+        1048,
+        1214,
+        1268
+      ],
+      "size": [
+        300,
+        220
+      ]
+    },
+    {
+      "id": "mode-ready",
+      "label": "Ready / neutral",
+      "region": "mode",
+      "sheet": 2,
+      "cell": 1,
+      "file": "mode-ready.png",
+      "crop": [
+        0,
+        0,
+        310,
+        301
+      ],
+      "size": [
+        310,
+        301
+      ]
+    },
+    {
+      "id": "mode-done",
+      "label": "Done / toothy smile",
+      "region": "mode",
+      "sheet": 2,
+      "cell": 2,
+      "file": "mode-done.png",
+      "crop": [
+        312,
+        0,
+        614,
+        301
+      ],
+      "size": [
+        302,
+        301
+      ]
+    },
+    {
+      "id": "mode-thinking",
+      "label": "Thinking / up-left gaze",
+      "region": "mode",
+      "sheet": 2,
+      "cell": 3,
+      "file": "mode-thinking.png",
+      "crop": [
+        619,
+        0,
+        917,
+        301
+      ],
+      "size": [
+        298,
+        301
+      ]
+    },
+    {
+      "id": "mode-listening",
+      "label": "Listening / mild left tilt",
+      "region": "mode",
+      "sheet": 2,
+      "cell": 4,
+      "file": "mode-listening.png",
+      "crop": [
+        920,
+        0,
+        1211,
+        301
+      ],
+      "size": [
+        291,
+        301
+      ]
+    },
+    {
+      "id": "mode-blink",
+      "label": "Blink / both eyes closed",
+      "region": "eyes",
+      "sheet": 2,
+      "cell": 5,
+      "file": "mode-blink.png",
+      "crop": [
+        0,
+        323,
+        310,
+        623
+      ],
+      "size": [
+        310,
+        300
+      ]
+    },
+    {
+      "id": "mode-speaking",
+      "label": "Speaking / parted lips",
+      "region": "mode",
+      "sheet": 2,
+      "cell": 6,
+      "file": "mode-speaking.png",
+      "crop": [
+        312,
+        323,
+        614,
+        623
+      ],
+      "size": [
+        302,
+        300
+      ]
+    },
+    {
+      "id": "mode-problem",
+      "label": "Hit a problem / concerned",
+      "region": "mode",
+      "sheet": 2,
+      "cell": 7,
+      "file": "mode-problem.png",
+      "crop": [
+        619,
+        323,
+        917,
+        623
+      ],
+      "size": [
+        298,
+        300
+      ]
+    },
+    {
+      "id": "mode-needs-you",
+      "label": "Needs you / mild left tilt",
+      "region": "mode",
+      "sheet": 2,
+      "cell": 8,
+      "file": "mode-needs-you.png",
+      "crop": [
+        920,
+        323,
+        1211,
+        623
+      ],
+      "size": [
+        291,
+        300
+      ]
+    },
+    {
+      "id": "mode-turn-left",
+      "label": "Head and gaze left",
+      "region": "head",
+      "sheet": 2,
+      "cell": 9,
+      "file": "mode-turn-left.png",
+      "crop": [
+        0,
+        648,
+        310,
+        949
+      ],
+      "size": [
+        310,
+        301
+      ]
+    },
+    {
+      "id": "mode-turn-right",
+      "label": "Head and gaze right",
+      "region": "head",
+      "sheet": 2,
+      "cell": 10,
+      "file": "mode-turn-right.png",
+      "crop": [
+        312,
+        648,
+        614,
+        949
+      ],
+      "size": [
+        302,
+        301
+      ]
+    },
+    {
+      "id": "mode-pitch-up",
+      "label": "Head and gaze up",
+      "region": "head",
+      "sheet": 2,
+      "cell": 11,
+      "file": "mode-pitch-up.png",
+      "crop": [
+        619,
+        648,
+        917,
+        949
+      ],
+      "size": [
+        298,
+        301
+      ]
+    },
+    {
+      "id": "mode-pitch-down",
+      "label": "Head and gaze down",
+      "region": "head",
+      "sheet": 2,
+      "cell": 12,
+      "file": "mode-pitch-down.png",
+      "crop": [
+        920,
+        648,
+        1211,
+        949
+      ],
+      "size": [
+        291,
+        301
+      ]
+    },
+    {
+      "id": "mode-roll-left",
+      "label": "Head roll left",
+      "region": "head",
+      "sheet": 2,
+      "cell": 13,
+      "file": "mode-roll-left.png",
+      "crop": [
+        0,
+        973,
+        310,
+        1273
+      ],
+      "size": [
+        310,
+        300
+      ]
+    },
+    {
+      "id": "mode-roll-left-alt",
+      "label": "Head roll left again (strip says right)",
+      "region": "head",
+      "sheet": 2,
+      "cell": 14,
+      "file": "mode-roll-left-alt.png",
+      "crop": [
+        312,
+        973,
+        614,
+        1273
+      ],
+      "size": [
+        302,
+        300
+      ]
+    },
+    {
+      "id": "mode-pucker",
+      "label": "Puckered lips",
+      "region": "mouth",
+      "sheet": 2,
+      "cell": 15,
+      "file": "mode-pucker.png",
+      "crop": [
+        619,
+        973,
+        917,
+        1273
+      ],
+      "size": [
+        298,
+        300
+      ]
+    },
+    {
+      "id": "mode-wide-mouth",
+      "label": "Mouth open wide",
+      "region": "mouth",
+      "sheet": 2,
+      "cell": 16,
+      "file": "mode-wide-mouth.png",
+      "crop": [
+        920,
+        973,
+        1211,
+        1273
+      ],
+      "size": [
+        291,
+        300
+      ]
+    },
+    {
+      "id": "extra-neutral",
+      "label": "Neutral / front",
+      "region": "neutral",
+      "sheet": 3,
+      "cell": 1,
+      "file": "extra-neutral.png",
+      "crop": [
+        0,
+        0,
+        313,
+        311
+      ],
+      "size": [
+        313,
+        311
+      ]
+    },
+    {
+      "id": "extra-turn-left",
+      "label": "Yaw left",
+      "region": "head",
+      "sheet": 3,
+      "cell": 2,
+      "file": "extra-turn-left.png",
+      "crop": [
+        315,
+        0,
+        626,
+        311
+      ],
+      "size": [
+        311,
+        311
+      ]
+    },
+    {
+      "id": "extra-turn-right",
+      "label": "Yaw right",
+      "region": "head",
+      "sheet": 3,
+      "cell": 3,
+      "file": "extra-turn-right.png",
+      "crop": [
+        628,
+        0,
+        940,
+        311
+      ],
+      "size": [
+        312,
+        311
+      ]
+    },
+    {
+      "id": "extra-pitch-up",
+      "label": "Pitch up",
+      "region": "head",
+      "sheet": 3,
+      "cell": 4,
+      "file": "extra-pitch-up.png",
+      "crop": [
+        942,
+        0,
+        1254,
+        311
+      ],
+      "size": [
+        312,
+        311
+      ]
+    },
+    {
+      "id": "extra-pitch-down",
+      "label": "Pitch down",
+      "region": "head",
+      "sheet": 3,
+      "cell": 5,
+      "file": "extra-pitch-down.png",
+      "crop": [
+        0,
+        313,
+        313,
+        625
+      ],
+      "size": [
+        313,
+        312
+      ]
+    },
+    {
+      "id": "extra-roll-left",
+      "label": "Roll left",
+      "region": "head",
+      "sheet": 3,
+      "cell": 6,
+      "file": "extra-roll-left.png",
+      "crop": [
+        315,
+        313,
+        626,
+        625
+      ],
+      "size": [
+        311,
+        312
+      ]
+    },
+    {
+      "id": "extra-wink",
+      "label": "Roll right + viewer-left wink",
+      "region": "head",
+      "sheet": 3,
+      "cell": 7,
+      "file": "extra-wink.png",
+      "crop": [
+        628,
+        313,
+        940,
+        625
+      ],
+      "size": [
+        312,
+        312
+      ]
+    },
+    {
+      "id": "extra-closed-eyes",
+      "label": "Both eyes closed",
+      "region": "eyes",
+      "sheet": 3,
+      "cell": 8,
+      "file": "extra-closed-eyes.png",
+      "crop": [
+        942,
+        313,
+        1254,
+        625
+      ],
+      "size": [
+        312,
+        312
+      ]
+    },
+    {
+      "id": "extra-gaze-up",
+      "label": "Gaze mostly up, slightly left",
+      "region": "eyes",
+      "sheet": 3,
+      "cell": 9,
+      "file": "extra-gaze-up.png",
+      "crop": [
+        0,
+        627,
+        313,
+        939
+      ],
+      "size": [
+        313,
+        312
+      ]
+    },
+    {
+      "id": "extra-gaze-up-right",
+      "label": "Gaze up-right",
+      "region": "eyes",
+      "sheet": 3,
+      "cell": 10,
+      "file": "extra-gaze-up-right.png",
+      "crop": [
+        315,
+        627,
+        626,
+        939
+      ],
+      "size": [
+        311,
+        312
+      ]
+    },
+    {
+      "id": "extra-surprise",
+      "label": "Surprise / open mouth and raised brows",
+      "region": "expression",
+      "sheet": 3,
+      "cell": 11,
+      "file": "extra-surprise.png",
+      "crop": [
+        628,
+        627,
+        940,
+        939
+      ],
+      "size": [
+        312,
+        312
+      ]
+    },
+    {
+      "id": "extra-down-furrow",
+      "label": "Downward gaze and furrow",
+      "region": "expression",
+      "sheet": 3,
+      "cell": 12,
+      "file": "extra-down-furrow.png",
+      "crop": [
+        942,
+        627,
+        1254,
+        939
+      ],
+      "size": [
+        312,
+        312
+      ]
+    },
+    {
+      "id": "extra-worried",
+      "label": "Concern / raised inner brows",
+      "region": "expression",
+      "sheet": 3,
+      "cell": 13,
+      "file": "extra-worried.png",
+      "crop": [
+        0,
+        941,
+        313,
+        1254
+      ],
+      "size": [
+        313,
+        313
+      ]
+    },
+    {
+      "id": "extra-pucker",
+      "label": "Puckered lips",
+      "region": "mouth",
+      "sheet": 3,
+      "cell": 14,
+      "file": "extra-pucker.png",
+      "crop": [
+        315,
+        941,
+        626,
+        1254
+      ],
+      "size": [
+        311,
+        313
+      ]
+    },
+    {
+      "id": "extra-scowl",
+      "label": "Forward scowl / furrow",
+      "region": "expression",
+      "sheet": 3,
+      "cell": 15,
+      "file": "extra-scowl.png",
+      "crop": [
+        628,
+        941,
+        940,
+        1254
+      ],
+      "size": [
+        312,
+        313
+      ]
+    },
+    {
+      "id": "extra-smile",
+      "label": "Closed smile",
+      "region": "mouth",
+      "sheet": 3,
+      "cell": 16,
+      "file": "extra-smile.png",
+      "crop": [
+        942,
+        941,
+        1254,
+        1254
+      ],
+      "size": [
+        312,
+        313
+      ]
+    },
+    {
+      "id": "mouth-relaxed",
+      "label": "Closed, relaxed",
+      "region": "mouth",
+      "sheet": 4,
+      "cell": 1,
+      "file": "mouth-relaxed.png",
+      "crop": [
+        1,
+        1,
+        304,
+        292
+      ],
+      "size": [
+        303,
+        291
+      ]
+    },
+    {
+      "id": "mouth-open-25",
+      "label": "Slightly open (~25%)",
+      "region": "mouth",
+      "sheet": 4,
+      "cell": 2,
+      "file": "mouth-open-25.png",
+      "crop": [
+        308,
+        1,
+        611,
+        292
+      ],
+      "size": [
+        303,
+        291
+      ]
+    },
+    {
+      "id": "mouth-open-50",
+      "label": "Half open (~50%)",
+      "region": "mouth",
+      "sheet": 4,
+      "cell": 3,
+      "file": "mouth-open-50.png",
+      "crop": [
+        615,
+        1,
+        916,
+        292
+      ],
+      "size": [
+        301,
+        291
+      ]
+    },
+    {
+      "id": "mouth-ah",
+      "label": "Wide open AH",
+      "region": "mouth",
+      "sheet": 4,
+      "cell": 4,
+      "file": "mouth-ah.png",
+      "crop": [
+        921,
+        1,
+        1223,
+        292
+      ],
+      "size": [
+        302,
+        291
+      ]
+    },
+    {
+      "id": "mouth-ee",
+      "label": "Wide toothy smile EE",
+      "region": "mouth",
+      "sheet": 4,
+      "cell": 5,
+      "file": "mouth-ee.png",
+      "crop": [
+        1,
+        322,
+        304,
+        612
+      ],
+      "size": [
+        303,
+        290
+      ]
+    },
+    {
+      "id": "mouth-oh",
+      "label": "Round OH",
+      "region": "mouth",
+      "sheet": 4,
+      "cell": 6,
+      "file": "mouth-oh.png",
+      "crop": [
+        308,
+        322,
+        611,
+        612
+      ],
+      "size": [
+        303,
+        290
+      ]
+    },
+    {
+      "id": "mouth-oo",
+      "label": "Small pucker OO",
+      "region": "mouth",
+      "sheet": 4,
+      "cell": 7,
+      "file": "mouth-oo.png",
+      "crop": [
+        615,
+        322,
+        916,
+        612
+      ],
+      "size": [
+        301,
+        290
+      ]
+    },
+    {
+      "id": "mouth-fv",
+      "label": "Upper teeth on lower lip F/V",
+      "region": "mouth",
+      "sheet": 4,
+      "cell": 8,
+      "file": "mouth-fv.png",
+      "crop": [
+        921,
+        322,
+        1223,
+        612
+      ],
+      "size": [
+        302,
+        290
+      ]
+    },
+    {
+      "id": "mouth-th",
+      "label": "Teeth visible; TH tongue unclear",
+      "region": "mouth",
+      "sheet": 4,
+      "cell": 9,
+      "file": "mouth-th.png",
+      "crop": [
+        1,
+        644,
+        304,
+        932
+      ],
+      "size": [
+        303,
+        288
+      ]
+    },
+    {
+      "id": "mouth-lt",
+      "label": "Teeth visible; L/T tongue unclear",
+      "region": "mouth",
+      "sheet": 4,
+      "cell": 10,
+      "file": "mouth-lt.png",
+      "crop": [
+        308,
+        644,
+        611,
+        932
+      ],
+      "size": [
+        303,
+        288
+      ]
+    },
+    {
+      "id": "mouth-mbp",
+      "label": "Lips pressed M/B/P",
+      "region": "mouth",
+      "sheet": 4,
+      "cell": 11,
+      "file": "mouth-mbp.png",
+      "crop": [
+        615,
+        644,
+        916,
+        932
+      ],
+      "size": [
+        301,
+        288
+      ]
+    },
+    {
+      "id": "mouth-smile",
+      "label": "Closed-mouth smile",
+      "region": "mouth",
+      "sheet": 4,
+      "cell": 12,
+      "file": "mouth-smile.png",
+      "crop": [
+        921,
+        644,
+        1223,
+        932
+      ],
+      "size": [
+        302,
+        288
+      ]
+    },
+    {
+      "id": "mouth-open-smile",
+      "label": "Open toothy smile",
+      "region": "mouth",
+      "sheet": 4,
+      "cell": 13,
+      "file": "mouth-open-smile.png",
+      "crop": [
+        1,
+        966,
+        304,
+        1253
+      ],
+      "size": [
+        303,
+        287
+      ]
+    },
+    {
+      "id": "mouth-frown",
+      "label": "Mouth corners down",
+      "region": "mouth",
+      "sheet": 4,
+      "cell": 14,
+      "file": "mouth-frown.png",
+      "crop": [
+        308,
+        966,
+        611,
+        1253
+      ],
+      "size": [
+        303,
+        287
+      ]
+    },
+    {
+      "id": "mouth-aside",
+      "label": "Lips pulled to one side",
+      "region": "mouth",
+      "sheet": 4,
+      "cell": 15,
+      "file": "mouth-aside.png",
+      "crop": [
+        615,
+        966,
+        916,
+        1253
+      ],
+      "size": [
+        301,
+        287
+      ]
+    },
+    {
+      "id": "mouth-rest-end",
+      "label": "Relaxed again",
+      "region": "mouth",
+      "sheet": 4,
+      "cell": 16,
+      "file": "mouth-rest-end.png",
+      "crop": [
+        921,
+        966,
+        1223,
+        1253
+      ],
+      "size": [
+        302,
+        287
+      ]
+    },
+    {
+      "id": "blink-25",
+      "label": "Eyes partly closed (25% strip)",
+      "region": "eyes",
+      "sheet": 5,
+      "cell": 1,
+      "file": "blink-25.png",
+      "crop": [
+        0,
+        0,
+        307,
+        291
+      ],
+      "size": [
+        307,
+        291
+      ]
+    },
+    {
+      "id": "blink-50",
+      "label": "Eyes half closed (50% strip)",
+      "region": "eyes",
+      "sheet": 5,
+      "cell": 2,
+      "file": "blink-50.png",
+      "crop": [
+        310,
+        0,
+        616,
+        291
+      ],
+      "size": [
+        306,
+        291
+      ]
+    },
+    {
+      "id": "blink-75",
+      "label": "Eyes nearly closed (75% strip)",
+      "region": "eyes",
+      "sheet": 5,
+      "cell": 3,
+      "file": "blink-75.png",
+      "crop": [
+        619,
+        0,
+        924,
+        291
+      ],
+      "size": [
+        305,
+        291
+      ]
+    },
+    {
+      "id": "blink-full",
+      "label": "Eyes fully closed",
+      "region": "eyes",
+      "sheet": 5,
+      "cell": 4,
+      "file": "blink-full.png",
+      "crop": [
+        928,
+        0,
+        1230,
+        291
+      ],
+      "size": [
+        302,
+        291
+      ]
+    },
+    {
+      "id": "eye-squint",
+      "label": "Smiling squint",
+      "region": "eyes",
+      "sheet": 5,
+      "cell": 5,
+      "file": "eye-squint.png",
+      "crop": [
+        0,
+        320,
+        307,
+        612
+      ],
+      "size": [
+        307,
+        292
+      ]
+    },
+    {
+      "id": "eye-wide",
+      "label": "Eyes wide open",
+      "region": "eyes",
+      "sheet": 5,
+      "cell": 6,
+      "file": "eye-wide.png",
+      "crop": [
+        310,
+        320,
+        616,
+        612
+      ],
+      "size": [
+        306,
+        292
+      ]
+    },
+    {
+      "id": "gaze-up-left",
+      "label": "Gaze up-left",
+      "region": "eyes",
+      "sheet": 5,
+      "cell": 7,
+      "file": "gaze-up-left.png",
+      "crop": [
+        619,
+        320,
+        924,
+        612
+      ],
+      "size": [
+        305,
+        292
+      ]
+    },
+    {
+      "id": "gaze-up-right",
+      "label": "Gaze up-right",
+      "region": "eyes",
+      "sheet": 5,
+      "cell": 8,
+      "file": "gaze-up-right.png",
+      "crop": [
+        928,
+        320,
+        1230,
+        612
+      ],
+      "size": [
+        302,
+        292
+      ]
+    },
+    {
+      "id": "gaze-down-left",
+      "label": "Gaze down-left",
+      "region": "eyes",
+      "sheet": 5,
+      "cell": 9,
+      "file": "gaze-down-left.png",
+      "crop": [
+        0,
+        640,
+        307,
+        931
+      ],
+      "size": [
+        307,
+        291
+      ]
+    },
+    {
+      "id": "gaze-down-right",
+      "label": "Gaze down-right",
+      "region": "eyes",
+      "sheet": 5,
+      "cell": 10,
+      "file": "gaze-down-right.png",
+      "crop": [
+        310,
+        640,
+        616,
+        931
+      ],
+      "size": [
+        306,
+        291
+      ]
+    },
+    {
+      "id": "gaze-left",
+      "label": "Gaze left",
+      "region": "eyes",
+      "sheet": 5,
+      "cell": 11,
+      "file": "gaze-left.png",
+      "crop": [
+        619,
+        640,
+        924,
+        931
+      ],
+      "size": [
+        305,
+        291
+      ]
+    },
+    {
+      "id": "gaze-right",
+      "label": "Gaze right",
+      "region": "eyes",
+      "sheet": 5,
+      "cell": 12,
+      "file": "gaze-right.png",
+      "crop": [
+        928,
+        640,
+        1230,
+        931
+      ],
+      "size": [
+        302,
+        291
+      ]
+    },
+    {
+      "id": "gaze-up",
+      "label": "Gaze up",
+      "region": "eyes",
+      "sheet": 5,
+      "cell": 13,
+      "file": "gaze-up.png",
+      "crop": [
+        0,
+        960,
+        307,
+        1251
+      ],
+      "size": [
+        307,
+        291
+      ]
+    },
+    {
+      "id": "gaze-down",
+      "label": "Gaze down with slight head dip",
+      "region": "eyes",
+      "sheet": 5,
+      "cell": 14,
+      "file": "gaze-down.png",
+      "crop": [
+        310,
+        960,
+        616,
+        1251
+      ],
+      "size": [
+        306,
+        291
+      ]
+    },
+    {
+      "id": "mode-working",
+      "label": "Working / focused gaze",
+      "region": "mode",
+      "sheet": 5,
+      "cell": 15,
+      "file": "mode-working.png",
+      "crop": [
+        619,
+        960,
+        924,
+        1251
+      ],
+      "size": [
+        305,
+        291
+      ]
+    },
+    {
+      "id": "eye-neutral",
+      "label": "Relaxed / look at camera",
+      "region": "neutral",
+      "sheet": 5,
+      "cell": 16,
+      "file": "eye-neutral.png",
+      "crop": [
+        928,
+        960,
+        1230,
+        1251
+      ],
+      "size": [
+        302,
+        291
+      ]
+    }
+  ],
+  "missing": [
+    "Numbered 4×4 head-angle sheet (Sheet 6)"
+  ]
+}

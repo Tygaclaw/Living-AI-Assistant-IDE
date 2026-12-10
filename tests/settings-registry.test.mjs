@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readdir, readFile, mkdtemp, rm } from 'node:fs/promises';
-import { join, relative } from 'node:path';
+import { readdir, readFile, writeFile, mkdtemp, rm } from 'node:fs/promises';
+import { join, relative, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { SETTINGS_REGISTRY, getDefaultSettings, validateSettingValue } from '../src/main/settings/registry.ts';
 import { SettingsStore } from '../src/main/settings/settings-store.ts';
@@ -23,6 +23,16 @@ async function filesBelow(folder) {
   }));
   return nested.flat();
 }
+
+
+test('face component resolves the shared settings registry from the renderer tree', async () => {
+  const componentPath = join(projectRoot, 'src/renderer/face/FaceCharacter.tsx');
+  const component = await readFile(componentPath, 'utf8');
+  const match = component.match(/from ['"]([^'"]*settings\/registry)['"]/);
+  assert.ok(match, 'face component must import the settings registry');
+  const resolvedPath = resolve(join(projectRoot, 'src/renderer/face'), match[1] + '.ts');
+  assert.equal(resolvedPath, join(projectRoot, 'src/main/settings/registry.ts'));
+});
 
 test('registry IDs are unique and every setting has a valid default', () => {
   const ids = SETTINGS_REGISTRY.map((setting) => setting.id);
@@ -80,6 +90,31 @@ test('changed settings survive a fresh store instance', async () => {
   }
 });
 
+test('damaged settings are preserved and the app recovers with defaults', async () => {
+  for (const damaged of ['{"APP_NAME":"Studio","values":', 'null']) {
+    const directory = await mkdtemp(join(tmpdir(), 'studio-settings-damaged-'));
+    const filePath = join(directory, 'settings.json');
+    try {
+      await writeFile(filePath, damaged, 'utf8');
+      const warnings = [];
+      const store = new SettingsStore(filePath, undefined, undefined, (message) => warnings.push(message));
+      const recovered = await store.load();
+      assert.equal(recovered.APP_NAME, 'Studio');
+      assert.equal(recovered.values['harness.loopBreaker.nudgeAt'], 3);
+      const files = await readdir(directory);
+      const backupName = files.find((name) => name.startsWith('settings.json.corrupt-'));
+      assert.ok(backupName, 'damaged settings should be retained as a backup');
+      assert.equal(warnings.length, 1);
+      assert.ok(warnings[0].includes(backupName), 'recovery warning should identify the backup');
+      assert.equal(await readFile(join(directory, backupName), 'utf8'), damaged);
+      const restarted = await new SettingsStore(filePath).load();
+      assert.equal(restarted.values['harness.loopBreaker.nudgeAt'], 3);
+    } finally {
+      await rm(directory, { recursive: true, force: true });
+    }
+  }
+});
+
 test('invalid values are rejected and defaults are present', () => {
   const defaults = getDefaultSettings();
   assert.equal(defaults['harness.loopBreaker.nudgeAt'], 3);
@@ -88,24 +123,16 @@ test('invalid values are rejected and defaults are present', () => {
 });
 
 
-test('character stays circular and does not shrink when chat messages appear', async () => {
-  const css = await readFile(join(projectRoot, 'src/renderer/styles.css'), 'utf8');
-  const source = await readFile(join(projectRoot, 'src/renderer/main.tsx'), 'utf8');
-  assert.match(css, /\.face-orb\s*\{[^}]*aspect-ratio:\s*1\s*\/\s*1/s);
-  assert.match(css, /\.chat-content \.face-stage\s*\{[^}]*transform:\s*none/s);
-  assert.doesNotMatch(css, /\.chat-content \.face-stage\s*\{[^}]*scale\(/s);
-  assert.match(source, /'--face-responsive-size':\s*theme\.size\.faceResponsive/);
-});
-
-
-test('living face includes all eight states, ordered dithering and test-tone mouth analysis', async () => {
-  const source = await readFile(join(projectRoot, 'src/renderer/face/FaceCharacter.tsx'), 'utf8');
-  const styles = await readFile(join(projectRoot, 'src/renderer/face/face.css'), 'utf8');
-  assert.match(source, /'idle', 'listening', 'thinking', 'working', 'talking', 'needs-you', 'happy', 'confused'/);
-  assert.match(source, /MATRIX = \[/);
-  assert.match(source, /getByteTimeDomainData/);
-  assert.match(source, /event\.altKey && event\.shiftKey && event\.code === 'KeyD'/);
-  assert.match(source, /requestAnimationFrame/);
-  assert.match(styles, /state-listening/);
-  assert.match(styles, /state-needs-you/);
+test('the face is a 4:5 dot portrait loaded from the replaceable Face Pack, with flat chrome', async () => {
+  const faceCss = await readFile(join(projectRoot, 'src/renderer/face/face.css'), 'utf8');
+  const styles = await readFile(join(projectRoot, 'src/renderer/styles.css'), 'utf8');
+  const config = await readFile(join(projectRoot, 'src/renderer/face/face-config.ts'), 'utf8');
+  const manifest = JSON.parse(await readFile(join(projectRoot, 'assets/face/pack/manifest.json'), 'utf8'));
+  assert.match(config, /assets\/face\/pack\/manifest\.json/);
+  assert.match(config, /assets\/face\/pack\/\$\{FACE_MANIFEST\.base\}/);
+  assert.ok(Math.abs(manifest.crop.width / manifest.crop.height - 4 / 5) < 0.01, 'the crop must be a 4:5 portrait');
+  assert.match(faceCss, /aspect-ratio:\s*4\s*\/\s*5/);
+  assert.doesNotMatch(faceCss + styles, /face-halo|drop-shadow/, 'Katana has no big glow behind the face');
+  assert.doesNotMatch(faceCss, /text-transform:\s*uppercase/, 'the status label is sentence case');
+  assert.match(faceCss, /prefers-reduced-motion/);
 });

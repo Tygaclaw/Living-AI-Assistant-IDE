@@ -27,7 +27,8 @@ try {
   const buildCode = await new Promise((resolve) => build.once('exit', resolve));
   if (buildCode !== 0) throw new Error('The app build failed.');
 
-  electron = spawn(npmCommand, ['exec', '--', 'electron', '.'], {
+  const debugArgs = process.env.STUDIO_DEBUG_PORT ? [`--remote-debugging-port=${process.env.STUDIO_DEBUG_PORT}`] : [];
+  electron = spawn(npmCommand, ['exec', '--', 'electron', '.', ...debugArgs], {
     stdio: 'inherit',
     shell: process.platform === 'win32',
     env: { ...process.env, VITE_DEV_SERVER_URL: 'http://127.0.0.1:5173' },

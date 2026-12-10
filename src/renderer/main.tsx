@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { theme } from './theme';
 import './styles.css';
 import { FaceCharacter } from './face/FaceCharacter';
+import { installFaceReport } from './face/FaceReport';
 
 type Message = { id: number; role: 'user' | 'assistant'; text: string };
 
@@ -37,7 +38,7 @@ function App() {
   useEffect(() => { chatEnd.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }); }, [messages]);
 
   function sendMessage(event?: { preventDefault: () => void }) {
-    event.preventDefault();
+    event?.preventDefault();
     const text = draft.trim();
     if (!text) return;
     setMessages((current) => [...current, { id: nextId.current++, role: 'user', text }]);
@@ -153,4 +154,9 @@ function App() {
 function MicIcon() { return <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3" /><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8" /></svg>; }
 function SendIcon() { return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-5 16-3-7-8-1Z" /><path d="m12 13 8-9" /></svg>; }
 
-createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>);
+if (window.location.hash === '#face-report') {
+  // Hidden page for `npm run face:report`. The main process drives it.
+  installFaceReport();
+} else {
+  createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>);
+}

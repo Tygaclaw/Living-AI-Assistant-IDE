@@ -1,0 +1,10 @@
+{
+  "outDir": "reports/face",
+  "references": [
+    { "label": "Reference R1 (close-up)", "file": "reference/r1/f08.png", "crop": { "x": 630, "y": 165, "width": 345, "height": 431 } },
+    { "label": "Reference R2 (in app)", "file": "reference/r2/f03.png", "crop": { "x": 585, "y": 92, "width": 128, "height": 160 } }
+  ],
+  "eyeReferences": [
+    { "label": "Reference R1 eyes", "file": "reference/r1/f08.png", "crop": { "x": 680, "y": 310, "width": 235, "height": 95 } }
+  ]
+}

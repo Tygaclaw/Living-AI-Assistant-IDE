@@ -8,6 +8,8 @@
     "dev": "node scripts/dev.mjs",
     "build": "tsc -p tsconfig.main.json && vite build",
     "start": "electron .",
+    "face:report": "node scripts/face-report.mjs",
+    "face:lab": "vite build --config scripts/face-lab.vite.mjs && electron scripts/face-lab.mjs",
     "test": "node --experimental-strip-types --test tests/*.test.mjs"
   },
   "dependencies": {
